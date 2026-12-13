@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LCK Productions — The Maison of Digital Mastery</title>
+  <meta name="description" content="Elevate your craft with premium digital tools, courses, and assets on Gumroad. Curated for the modern creator. Inspired by the Lord Jesus Christ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0908;
+      --bg-raised: #12100e;
+      --ink: #e8e2d6;
+      --ink-soft: #a39b8b;
+      --ink-faint: #6b6456;
+      --gold: #c9a961;
+      --gold-bright: #e6c98a;
+      --gold-dim: #8a7444;
+      --rule: rgba(201, 169, 97, 0.22);
+      --rule-faint: rgba(232, 226, 214, 0.08);
+      --field: rgba(232, 226, 214, 0.04);
+      --field-border: rgba(201, 169, 97, 0.3);
+      --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4efe6;
+      --bg-raised: #faf6ee;
+      --ink: #1a1712;
+      --ink-soft: #5c5344;
+      --ink-faint: #8a806c;
+      --gold: #8a6d2f;
+      --gold-bright: #6b521f;
+      --gold-dim: #b59a63;
+      --rule: rgba(138, 109, 47, 0.28);
+      --rule-faint: rgba(26, 23, 18, 0.1);
+      --field: rgba(26, 23, 18, 0.03);
+      --field-border: rgba(138, 109, 47, 0.4);
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      transition: background 0.6s ease, color 0.6s ease;
+      overflow-x: hidden;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 clamp(1.25rem, 5vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .hairline-center {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 4rem 0;
+    }
+    .hairline-center::before,
+    .hairline-center::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .hairline-center .diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex: 0 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .monogram {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .monogram-mark { width: 44px; height: 44px; flex: 0 0 auto; }
+    .monogram-word { display: flex; flex-direction: column; line-height: 1; }
+    .monogram-word .name {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .monogram-word .est {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 0.35rem;
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s, color 0.3s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+    .theme-toggle:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+    .theme-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: clamp(4rem, 10vw, 7rem) 0 clamp(3rem, 7vw, 5rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      max-width: 18ch;
+    }
+    .hero h1 em { font-style: italic; font-weight: 300; color: var(--gold-bright); }
+    .hero .standfirst {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 50ch;
+      margin: 0 auto 3rem;
+    }
+    .hero .standfirst strong { color: var(--ink); font-weight: 500; }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1.2rem 2.5rem;
+      border-radius: 0;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      border: 1px solid var(--gold);
+    }
+    .btn-primary { background: var(--gold); color: var(--bg); }
+    .btn-primary:hover { background: var(--gold-bright); border-color: var(--gold-bright); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(201, 169, 97, 0.2); }
+    .btn-ghost { background: transparent; color: var(--gold); }
+    .btn-ghost:hover { background: var(--gold); color: var(--bg); transform: translateY(-2px); }
+    .btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+    section { padding: clamp(2rem, 6vw, 5rem) 0; }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-head h2 em { font-style: italic; color: var(--gold-bright); }
+    .section-head p {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      max-width: 50ch;
+    }
+
+    /* GUMROAD BADGE */
+    .gumroad-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--rule);
+      padding: 0.6rem 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 2rem;
+      text-decoration: none;
+      transition: border-color 0.3s;
+    }
+    .gumroad-badge:hover { border-color: var(--gold); }
+    .gumroad-badge svg { width: 16px; height: 16px; fill: var(--gold); }
+
+    /* CATALOGUE GRID */
+    .catalogue {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .lot {
+      padding: 2.5rem 2rem;
+      background: var(--bg-raised);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .lot:hover { 
+      transform: translateY(-4px);
+      border-color: var(--gold-dim);
+      box-shadow: var(--shadow);
+    }
+    .lot-sigil { width: 48px; height: 48px; margin-bottom: 1.5rem; color: var(--gold); }
+    .lot h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.5rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .lot p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      flex: 1;
+      color: var(--ink-soft);
+    }
+    .lot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule-faint);
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+    .lot-meta .format { color: var(--ink-faint); }
+    .lot-meta .status { color: var(--gold); font-weight: 500; }
+
+    /* BLOG / JOURNAL */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 3rem;
+    }
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2rem;
+      transition: transform 0.3s ease;
+    }
+    .blog-card:hover {
+      transform: translateY(-3px);
+    }
+    .blog-card .meta {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 1rem;
+    }
+    .blog-card h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.8rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+    .blog-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      flex: 1;
+      color: var(--ink-soft);
+    }
+    .blog-card .read-more {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      align-self: flex-start;
+      transition: border-color 0.3s;
+      font-weight: 500;
+    }
+    .blog-card .read-more:hover { border-bottom-color: var(--gold); }
+
+    /* PHILOSOPHY / MANIFESTO */
+    .manifesto {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      border: 1px solid var(--rule);
+      background: linear-gradient(180deg, var(--bg-raised) 0%, var(--bg) 100%);
+      position: relative;
+    }
+    .manifesto::before {
+      content: "✝";
+      font-size: 2rem;
+      color: var(--gold-dim);
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+    .manifesto p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0 auto 1.5rem;
+      font-weight: 300;
+    }
+    .manifesto cite {
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* PROCESS */
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .step {
+      position: relative;
+      padding-top: 2rem;
+      border-top: 1px solid var(--gold);
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 2.2rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .step h4 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .step p { font-size: 0.9rem; line-height: 1.6; margin: 0; color: var(--ink-soft); }
+
+    /* NEWSLETTER */
+    .newsletter {
+      text-align: center;
+      padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+      border: 1px solid var(--gold);
+      background: var(--bg-raised);
+      margin: 4rem 0 0;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .newsletter h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .newsletter h2 em { font-style: italic; color: var(--gold-bright); }
+    .newsletter > p { margin: 0 auto 2.5rem; max-width: 46ch; font-size: 1rem; color: var(--ink-soft); }
+
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      max-width: 540px;
+      margin: 0 auto;
+      border: 1px solid var(--field-border);
+      background: var(--field);
+      transition: border-color 0.3s;
+      overflow: hidden;
+    }
+    .newsletter-form:focus-within { border-color: var(--gold); }
+    .newsletter-form input {
+      flex: 1 1 250px;
+      background: transparent;
+      border: none;
+      padding: 1.2rem 1.5rem;
+      font-family: var(--sans);
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+      font-weight: 300;
+      min-width: 0;
+    }
+    .newsletter-form input::placeholder { color: var(--ink-faint); letter-spacing: 0.05em; }
+    .newsletter-form button {
+      flex: 0 0 auto;
+      background: var(--gold);
+      border: none;
+      color: var(--bg);
+      padding: 1.2rem 2.5rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--gold-bright); }
+    .newsletter-form button:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+    [data-gumroad-follow-message] {
+      flex: 1 0 100%;
+      margin-top: 1.25rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      font-weight: 500;
+      min-height: 1.2rem;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 5rem;
+      padding: 3rem 0;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      width: 100%;
+    }
+    .footer-mark { width: 60px; height: 60px; margin: 0 auto 1.5rem; color: var(--gold); opacity: 0.9; }
+    .footer-word {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .footer-tag {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 2rem;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      margin: 0 auto 0.5rem;
+      max-width: 50ch;
+      letter-spacing: 0.05em;
+    }
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    footer a:hover { border-bottom-color: var(--gold); }
+
+    .inspiration-note {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule-faint);
+      font-weight: 600;
+    }
+
+    /* ENTRANCE ANIMATION */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .masthead { padding: 1.5rem 0 1.25rem; }
+      .monogram-word .est { display: none; }
+      .btn { width: 100%; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { width: 100%; text-align: center; border-bottom: 1px solid var(--rule-faint); }
+      .newsletter-form button { width: 100%; padding: 1.2rem; }
+      .catalogue { grid-template-columns: 1fr; }
+      .lot { padding: 2rem 1.5rem; }
+      .manifesto { padding: 3rem 1.5rem; }
+      .blog-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 400px) {
+      .monogram-word .name { font-size: 0.9rem; }
+      .monogram-mark { width: 36px; height: 36px; }
+      .hero h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="page">
+
+      <header class="masthead">
+        <a class="monogram" href="#top" aria-label="LCK Productions — home">
+          <!-- Updated Circular Logo (SVG) -->
+          <svg class="monogram-mark" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c9a961" />
+                <stop offset="100%" stop-color="#e6c98a" />
+              </linearGradient>
+              <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#12100e" />
+                <stop offset="100%" stop-color="#0a0908" />
+              </radialGradient>
+            </defs>
+            <circle cx="300" cy="300" r="290" fill="url(#bgGlow)" stroke="#c9a961" stroke-width="1.5" stroke-opacity="0.3" />
+            <circle cx="300" cy="300" r="270" fill="none" stroke="#c9a961" stroke-width="0.75" stroke-opacity="0.25" />
+            <circle cx="300" cy="300" r="260" fill="none" stroke="#c9a961" stroke-width="0.5" stroke-opacity="0.15" />
+            <path d="M 170 240 Q 300 90 430 240" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 300 135 L 310 190 L 365 200 L 310 210 L 300 265 L 290 210 L 235 200 L 290 190 Z" fill="url(#goldGrad)" />
+            <text x="140" y="370" font-family="'Times New Roman', 'Georgia', serif" font-size="180" font-weight="400" fill="#e8e2d6" letter-spacing="0">L</text>
+            <text x="235" y="370" font-family="'Times New Roman', 'Georgia', serif" font-size="180" font-weight="400" fill="#c9a961" font-style="italic">C</text>
+            <text x="365" y="370" font-family="'Times New Roman', 'Georgia', serif" font-size="180" font-weight="400" fill="#e8e2d6">K</text>
+            <path d="M 110 360 Q 250 280 480 340 Q 500 350 470 365" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round" />
+            <text x="300" y="445" text-anchor="middle" font-family="'Times New Roman', 'Georgia', serif" font-size="38" font-weight="400" fill="#e8e2d6" letter-spacing="12">PRODUCTIONS</text>
+            <line x1="140" y1="480" x2="270" y2="480" stroke="#c9a961" stroke-width="1" />
+            <line x1="330" y1="480" x2="460" y2="480" stroke="#c9a961" stroke-width="1" />
+            <rect x="292" y="472" width="16" height="16" transform="rotate(45 300 480)" fill="url(#goldGrad)" />
+            <text x="300" y="525" text-anchor="middle" font-family="'Times New Roman', 'Georgia', serif" font-size="18" font-weight="400" fill="#c9a961" letter-spacing="6">CREATE · SELL · SCALE</text>
+            <text x="300" y="565" text-anchor="middle" font-family="'Times New Roman', 'Georgia', serif" font-size="22" font-weight="400" fill="#c9a961" font-style="italic" letter-spacing="1">Turning Ideas Into Digital Assets</text>
+            <circle cx="300" cy="60" r="3" fill="#c9a961" opacity="0.4" />
+            <circle cx="300" cy="540" r="3" fill="#c9a961" opacity="0.4" />
+          </svg>
+          <span class="monogram-word">
+            <span class="name">LCK</span>
+            <span class="est">Productions · MMXXV</span>
+          </span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg id="sunIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="moonIcon" viewBox="0 0 24 24" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <p class="eyebrow reveal">The Maison of Digital Mastery</p>
+        <h1 class="reveal">Equip your craft. <em>Elevate</em> your work.</h1>
+        <p class="standfirst reveal">LCK Productions is the definitive destination for creators who demand excellence. We curate <strong>premium digital products</strong> designed to accelerate your workflow and amplify your impact.</p>
+        
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#catalogue">Browse the Collection</a>
+          <a class="btn btn-ghost" href="#journal">Read the Journal</a>
+        </div>
+
+        <div class="reveal" style="margin-top: 2.5rem;">
+          <a href="https://gumroad.com/lckproductions" class="gumroad-badge" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm0 22a10 10 0 1 1 10-10 10 10 0 0 1-10 10zm1.51-15.52a3.43 3.43 0 0 0-3.42 3.42v.12a.51.51 0 0 0 .5.51h1a.51.51 0 0 0 .5-.51v-.12a1.43 1.43 0 1 1 1.42 1.43 1.44 1.44 0 0 0-1.42 1.42v1a.51.51 0 0 0 .5.51h1a.51.51 0 0 0 .5-.51v-1a1.42 1.42 0 0 1 1.42-1.43A3.43 3.43 0 0 0 13.51 6.48zM12 16.57a1.14 1.14 0 1 0 1.14 1.14A1.14 1.14 0 0 0 12 16.57z"/></svg>
+            Secure Checkout via Gumroad
+          </a>
+        </div>
+      </section>
+
+      <div class="hairline-center reveal"><span class="diamond"></span></div>
+
+      <!-- THE COLLECTION (PRODUCTS) -->
+      <section id="catalogue">
+        <div class="section-head reveal">
+          <h2>The <em>Collection</em></h2>
+          <p>Seven distinct categories. One standard of excellence. Hosted securely on Gumroad for instant delivery.</p>
+        </div>
+
+        <div class="catalogue reveal">
+          
+          <!-- 1. Online Courses -->
+          <article class="lot">
+            <svg class="lot-sigil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="6" y="10" width="28" height="20" rx="2"/>
+              <line x1="6" y1="16" x2="34" y2="16"/>
+              <circle cx="12" cy="22" r="2" fill="currentColor"/>
+              <line x1="18" y1="22" x2="28" y2="22"/>
+            </svg>
+            <h3>Online Courses</h3>
+            <p>Immersive, high-fidelity instruction. Master new skills with structured curricula designed by industry veterans. Learn at your own pace, build real-world assets.</p>
+            <div class="lot-meta">
+              <span class="format">Digital · Video + PDF</span>
+              <span class="status">Enroll Now</span>
+            </div>
+          </article>
+
+          <!-- 2. Christian Ebooks -->
+          <article class="lot">
+            <svg class="lot-sigil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path d="M20 6 L36 12 L36 28 L20 34 L4 28 L4 12 Z"/>
+              <line x1="20" y1="6" x2="20" y2="34"/>
+              <line x1="4" y1="12" x2="20" y2="18"/>
+              <line x1="36" y1="12" x2="20" y2="18"/>
+            </svg>
+            <h3>Christian Ebooks</h3>
+            <p>Profound, beautifully typeset literature for the modern believer. Deepen your understanding and find inspiration through our carefully curated digital library.</p>
+            <div class="lot-meta">
+              <span class="format">Digital · ePub + PDF</span>
+              <span class="status">Read Now</span>
+            </div>
+          </article>
+
+          <!-- 3. Printable Digital Products -->
+          <article class="lot">
+            <svg class="lot-sigil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="8" y="6" width="24" height="30" rx="1"/>
+              <line x1="12" y1="12" x2="28" y2="12"/>
+              <line x1="12" y1="18" x2="28" y2="18"/>
+              <line x1="12" y1="24" x2="20" y2="24"/>
+            </svg>
+            <h3>Printable Digital Products</h3>
+            <p>Elegant planners, journals, and organizational systems. Print at home with absolute precision. Bring structure and intentionality to your daily life.</p>
+            <div class="lot-meta">
+              <span class="format">Digital · Print-Ready PDF</span>
+              <span class="status">Download</span>
+            </div>
+          </article>
+
+          <!-- 4. Digital Templates & Tools -->
+          <article class="lot">
+            <svg class="lot-sigil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <circle cx="20" cy="20" r="14"/>
+              <path d="M20 6 V34 M6 20 H34"/>
+              <circle cx="20" cy="20" r="4"/>
+            </svg>
+            <h3>Digital Templates & Tools</h3>
+            <p>Adaptive layout kits, UI components, and studio utilities. Stop reinventing the wheel. Deploy robust, responsive frameworks into your projects instantly.</p>
+            <div class="lot-meta">
+              <span class="format">Digital · Figma + Code</span>
+              <span class="status">Deploy</span>
+            </div>
+          </article>
+
+          <!-- 5. Licensed Digital Assets -->
+          <article class="lot">
+            <svg class="lot-sigil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <circle cx="20" cy="20" r="12"/>
+              <path d="M20 8 L24 16 L32 18 L26 24 L28 32 L20 28 L12 32 L14 24 L8 18 L16 16 Z"/>
+            </svg>
+            <h3>Licensed Digital Assets</h3>
+            <p>High-resolution textures, Procreate brush sets, LUTs, and vector graphics. Fully licensed for commercial use. Elevate your visual output with premium raw materials.</p>
+            <div class="lot-meta">
+              <span class="format">Digital · Commercial License</span>
+              <span class="status">Acquire</span>
+            </div>
+          </article>
+
+          <!-- 6. Premium Content Libraries -->
+          <article class="lot">
+            <svg class="lot-sigil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="6" y="6" width="10" height="10" rx="1"/>
+              <rect x="24" y="6" width="10" height="10" rx="1"/>
+              <rect x="6" y="24" width="10" height="10" rx="1"/>
+              <rect x="24" y="24" width="10" height="10" rx="1"/>
+            </svg>
+            <h3>Premium Content Libraries</h3>
+            <p>Massive, organized vaults of gradients, typography, audio cues, and stock media. A lifetime of creative fuel, meticulously categorized and ready for immediate use.</p>
+            <div class="lot-meta">
+              <span class="format">Digital · Cloud Vault</span>
+              <span class="status">Access</span>
+            </div>
+          </article>
+
+          <!-- 7. Product Photography -->
+          <article class="lot">
+            <svg class="lot-sigil" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="8" y="12" width="24" height="18" rx="2"/>
+              <circle cx="20" cy="21" r="5"/>
+              <path d="M14 12 L16 8 L24 8 L26 12"/>
+            </svg>
+            <h3>Product Photography</h3>
+            <p>Stunning, high-end stock photography of products, mockups, and still lifes. Perfect for e-commerce, advertising, and editorial use. Flawless lighting, ready to publish.</p>
+            <div class="lot-meta">
+              <span class="format">Digital · High-Res JPG/TIFF</span>
+              <span class="status">License</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <div class="hairline-center reveal"><span class="diamond"></span></div>
+
+      <!-- JOURNAL / BLOG -->
+      <section id="journal">
+        <div class="section-head reveal">
+          <h2>The <em>Journal</em></h2>
+          <p>Thoughts on craft, commerce, and the intersection of faith and digital creation.</p>
+        </div>
+
+        <div class="blog-grid reveal">
+          
+          <article class="blog-card">
+            <div class="meta">Studio Notes · 4 Min Read</div>
+            <h3>Why "Good Enough" is the Enemy of Excellence</h3>
+            <p>In a world saturated with AI-generated noise, the deliberate maker stands out. This is a brief reflection on why we refuse to cut corners on typography, easing, and file structure—and why your clients notice, even if they can't articulate it.</p>
+            <a href="#catalogue" class="read-more">Explore our standards →</a>
+          </article>
+
+          <article class="blog-card">
+            <div class="meta">Faith & Work · 5 Min Read</div>
+            <h3>Working as for the Lord: A Theology of Digital Craft</h3>
+            <p>How does Colossians 3:23 apply to a Figma template or a Procreate brush? We explore the idea that digital objects, though intangible, are still creations—and that bringing order to chaos is an act of worship.</p>
+            <a href="#manifesto" class="read-more">Read our manifesto →</a>
+          </article>
+
+          <article class="blog-card">
+            <div class="meta">Gumroad Strategy · 3 Min Read</div>
+            <h3>The Anatomy of a High-Converting Product</h3>
+            <p>We break down why bundling a course with a library of licensed assets yields higher satisfaction than selling them separately. Spoiler: it's about reducing the friction between learning and doing.</p>
+            <a href="#catalogue" class="read-more">See the bundles →</a>
+          </article>
+
+        </div>
+      </section>
+
+      <div class="hairline-center reveal"><span class="diamond"></span></div>
+
+      <!-- MANIFESTO / INSPIRATION -->
+      <section class="manifesto reveal" id="manifesto">
+        <p>“Whatever you do, work at it with all your heart, as working for the Lord.”</p>
+        <cite>— Colossians 3:23</cite>
+        <div style="margin-top: 2rem; font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.2em;">
+          LCK Productions is inspired by the Lord Jesus Christ.
+        </div>
+      </section>
+
+      <div class="hairline-center reveal"><span class="diamond"></span></div>
+
+      <!-- PROCESS -->
+      <section id="process">
+        <div class="section-head reveal">
+          <h2>Acquire with <em>Ease</em></h2>
+          <p>We respect your time. Our acquisition process is designed to be entirely frictionless.</p>
+        </div>
+
+        <div class="process reveal">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h4>Select</h4>
+            <p>Identify the assets that will elevate your current project.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h4>Checkout</h4>
+            <p>Secure, immediate payment processing via Gumroad.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h4>Download</h4>
+            <p>Files are delivered to your inbox and dashboard instantly.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <h4>Create</h4>
+            <p>Deploy your new tools and watch your workflow transform.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER / CTA -->
+      <section class="newsletter reveal" id="newsletter">
+        <h2>Access the <em>Inner Circle</em></h2>
+        <p>Join our private correspondence. Receive early access to new collections, exclusive discounts, and studio notes. No spam. Unsubscribe at any time.</p>
+
+        <form data-gumroad-follow class="newsletter-form" action="#" method="post">
+          <label for="follow-email" style="position:absolute;left:-9999px;">Email address</label>
+          <input id="follow-email" type="email" name="email" placeholder="Enter your email address" required autocomplete="email" aria-label="Email address">
+          <button type="submit">Request Access</button>
+          <div data-gumroad-follow-message role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <!-- Updated Circular Logo in Footer (SVG) -->
+        <svg class="footer-mark" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c9a961" />
+              <stop offset="100%" stop-color="#e6c98a" />
+            </linearGradient>
+            <radialGradient id="footerBgGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#12100e" />
+              <stop offset="100%" stop-color="#0a0908" />
+            </radialGradient>
+          </defs>
+          <circle cx="300" cy="300" r="290" fill="url(#footerBgGlow)" stroke="#c9a961" stroke-width="1.5" stroke-opacity="0.3" />
+          <circle cx="300" cy="300" r="270" fill="none" stroke="#c9a961" stroke-width="0.75" stroke-opacity="0.25" />
+          <circle cx="300" cy="300" r="260" fill="none" stroke="#c9a961" stroke-width="0.5" stroke-opacity="0.15" />
+          <path d="M 170 240 Q 300 90 430 240" fill="none" stroke="url(#footerGoldGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 300 135 L 310 190 L 365 200 L 310 210 L 300 265 L 290 210 L 235 200 L 290 190 Z" fill="url(#footerGoldGrad)" />
+          <text x="140" y="370" font-family="'Times New Roman', 'Georgia', serif" font-size="180" font-weight="400" fill="#e8e2d6" letter-spacing="0">L</text>
+          <text x="235" y="370" font-family="'Times New Roman', 'Georgia', serif" font-size="180" font-weight="400" fill="#c9a961" font-style="italic">C</text>
+          <text x="365" y="370" font-family="'Times New Roman', 'Georgia', serif" font-size="180" font-weight="400" fill="#e8e2d6">K</text>
+          <path d="M 110 360 Q 250 280 480 340 Q 500 350 470 365" fill="none" stroke="url(#footerGoldGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <text x="300" y="445" text-anchor="middle" font-family="'Times New Roman', 'Georgia', serif" font-size="38" font-weight="400" fill="#e8e2d6" letter-spacing="12">PRODUCTIONS</text>
+          <line x1="140" y1="480" x2="270" y2="480" stroke="#c9a961" stroke-width="1" />
+          <line x1="330" y1="480" x2="460" y2="480" stroke="#c9a961" stroke-width="1" />
+          <rect x="292" y="472" width="16" height="16" transform="rotate(45 300 480)" fill="url(#footerGoldGrad)" />
+          <text x="300" y="525" text-anchor="middle" font-family="'Times New Roman', 'Georgia', serif" font-size="18" font-weight="400" fill="#c9a961" letter-spacing="6">CREATE · SELL · SCALE</text>
+          <text x="300" y="565" text-anchor="middle" font-family="'Times New Roman', 'Georgia', serif" font-size="22" font-weight="400" fill="#c9a961" font-style="italic" letter-spacing="1">Turning Ideas Into Digital Assets</text>
+          <circle cx="300" cy="60" r="3" fill="#c9a961" opacity="0.4" />
+          <circle cx="300" cy="540" r="3" fill="#c9a961" opacity="0.4" />
+        </svg>
+        <p class="footer-word">LCK Productions</p>
+        <p class="footer-tag">Maison of Digital Objects · MMXXV</p>
+        <p>© 2025 LCK Productions · <a href="https://gumroad.com/lckproductions" rel="noopener">gumroad.com/lckproductions</a></p>
+        <p>Digital objects only — instant download, no shipping.</p>
+        <p class="inspiration-note">Inspired by the Lord Jesus Christ</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="https://gumroad.com/js/gumroad.js"></script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var sun = document.getElementById('sunIcon');
+      var moon = document.getElementById('moonIcon');
+
+      function apply(theme) {
+        var isLight = theme === 'light';
+        if (isLight) {
+          root.setAttribute('data-theme', 'light');
+          sun.style.display = 'block';
+          moon.style.display = 'none';
+        } else {
+          root.removeAttribute('data-theme');
+          sun.style.display = 'none';
+          moon.style.display = 'block';
+        }
+        btn.setAttribute('aria-pressed', String(isLight));
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+      }
+
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      apply(stored || (prefersLight ? 'light' : 'dark'));
+
+      btn.addEventListener('click', function () {
+        apply(root.hasAttribute('data-theme') ? 'dark' : 'light');
+      });
+
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
+        var manual = null;
+        try { manual = localStorage.getItem('theme'); } catch (err) {}
+        if (!manual) apply(e.matches ? 'light' : 'dark');
+      });
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>
